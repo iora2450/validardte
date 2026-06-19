@@ -1,0 +1,23 @@
+services:
+  validador-dte:
+    build: .
+    container_name: validador-dte-hacienda
+    restart: unless-stopped
+    ports:
+      - "8095:8095"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - HEADLESS=true
+      - TIEMPO_ESPERA_MS=5000
+      - MAX_ZIP_MB=50
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8095/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

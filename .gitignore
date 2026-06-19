@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+
+# Archivos procesados y reportes generados en ejecución.
+data/uploads/*
+data/jobs/*
+data/reportes/*
+
+# Mantener la estructura de directorios en Git.
+!data/uploads/.gitkeep
+!data/jobs/.gitkeep
+!data/reportes/.gitkeep

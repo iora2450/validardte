@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validador DTE Hacienda SV</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">SkytechSV · Validador DTE</p>
+        <h1>Validador de JSON contra Hacienda</h1>
+        <p class="subtitle">
+          Sube un ZIP con tus archivos JSON. El sistema validará el estado del DTE,
+          código de generación, sello de recepción y número de control.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="uploadForm">
+        <label class="dropzone" for="zipFile">
+          <input type="file" id="zipFile" name="file" accept=".zip" required />
+          <span class="drop-title">Selecciona tu archivo ZIP</span>
+          <span class="drop-subtitle">Debe contener uno o varios archivos .json</span>
+        </label>
+
+        <button id="btnSubmit" type="submit">Validar ZIP</button>
+      </form>
+
+      <div id="status" class="status hidden"></div>
+    </section>
+
+    <section id="summaryCard" class="card hidden">
+      <h2>Resumen</h2>
+      <div class="summary-grid">
+        <div>
+          <span>Total</span>
+          <strong id="total">0</strong>
+        </div>
+        <div>
+          <span>Correctos</span>
+          <strong id="correctos">0</strong>
+        </div>
+        <div>
+          <span>Fallidos</span>
+          <strong id="fallidos">0</strong>
+        </div>
+        <div>
+          <span>Errores</span>
+          <strong id="errores">0</strong>
+        </div>
+      </div>
+
+      <a id="downloadLink" class="download hidden" href="#">Descargar Excel</a>
+    </section>
+
+    <section id="tableCard" class="card hidden">
+      <h2>Detalle de validación</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Archivo</th>
+              <th>Resultado</th>
+              <th>Estado</th>
+              <th>Código OK</th>
+              <th>Sello OK</th>
+              <th>Número OK</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
